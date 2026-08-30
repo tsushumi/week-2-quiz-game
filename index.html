@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizMaster — Kenya Trivia &amp; More</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen">
+    <div class="home-top container" style="max-width:1040px;">
+      <div class="brand">
+        <span class="brand-mark">QM</span>
+        <span class="brand-name">QuizMaster</span>
+      </div>
+      <button class="highscore-link" id="btn-goto-highscores">🏆 High Scores</button>
+    </div>
+    <div class="bead-strip"></div>
+
+    <div class="hero">
+      <div class="hero-eyebrow">Trivia · Timed · Track your best</div>
+      <h1 class="hero-title">How much do<br>you really know?</h1>
+      <p class="hero-sub">Pick a category, beat the clock, and see how you stack up — including everything you need to know about Kenya.</p>
+    </div>
+
+    <div class="difficulty-row">
+      <span class="difficulty-label">Difficulty</span>
+      <button class="diff-btn" data-diff="easy">Easy</button>
+      <button class="diff-btn active" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+    </div>
+    <div class="diff-meta" id="diff-meta">15 seconds per question · <span>×1.5</span> score multiplier</div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="home-footer-note">Your scores are saved on this device only.</div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screen-quiz" class="screen hidden">
+    <div class="quiz-header">
+      <div class="quiz-cat-label">
+        <span class="eyebrow">Category</span>
+        <span class="val" id="quiz-cat-name">—</span>
+      </div>
+      <div class="quiz-score">
+        <span class="eyebrow">Score</span>
+        <div class="val" id="quiz-score">0/0</div>
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-ring-box" id="timer-ring-box">
+          <svg viewBox="0 0 56 56">
+            <circle class="timer-ring-bg" cx="28" cy="28" r="24"></circle>
+            <circle class="timer-ring-fg" id="timer-ring-fg" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-num" id="timer-num">15</div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question-counter" id="question-counter">Question 1 of 10</div>
+
+    <div class="quiz-body">
+      <div class="question-card" id="question-card">
+        <div class="question-text" id="question-text">Loading question…</div>
+        <div class="answers-grid" id="answers-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="screen-results" class="screen hidden">
+    <div class="results-wrap">
+      <div class="results-eyebrow" id="results-cat-eyebrow">Kenya Trivia · Medium</div>
+      <div class="results-score" id="results-score">You scored 0/10</div>
+      <div class="results-points">Total points: <span id="results-points">0</span></div>
+      <div class="grade-badge" id="grade-badge">A</div>
+
+      <div class="stats-row">
+        <div class="stat-box correct"><div class="num" id="stat-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="stat-box incorrect"><div class="num" id="stat-incorrect">0</div><div class="lbl">Incorrect</div></div>
+        <div class="stat-box timedout"><div class="num" id="stat-timedout">0</div><div class="lbl">Timed out</div></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+        <button class="btn btn-secondary" id="btn-choose-category">Choose Category</button>
+        <button class="btn btn-outline" id="btn-review-answers">Review Answers</button>
+      </div>
+
+      <div class="mini-leaderboard">
+        <h3>🏆 Top scores — <span id="mini-lb-cat">this category</span></h3>
+        <div id="mini-lb-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW SCREEN -->
+  <section id="screen-review" class="screen hidden">
+    <div class="review-wrap">
+      <div class="review-header">
+        <h2>Answer Review</h2>
+        <button class="btn btn-outline" id="btn-review-back">← Back to Results</button>
+      </div>
+      <div id="review-list"></div>
+    </div>
+  </section>
+
+  <!-- HIGH SCORES SCREEN -->
+  <section id="screen-highscores" class="screen hidden">
+    <div class="hs-wrap">
+      <div class="hs-header">
+        <h2>🏆 High Scores</h2>
+        <button class="btn btn-outline" id="btn-hs-back">← Back Home</button>
+      </div>
+      <div class="hs-filter" id="hs-filter"></div>
+      <div class="hs-table" id="hs-table"></div>
+    </div>
+  </section>
+
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Data must load before app logic -->
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
